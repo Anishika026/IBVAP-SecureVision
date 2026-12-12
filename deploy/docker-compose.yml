@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ibvap
+      POSTGRES_PASSWORD: ibvap
+      POSTGRES_DB: ibvap
+    volumes:
+      - ibvap_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    environment:
+      IBVAP_MODE: simulate
+      DATABASE_URL: postgresql+psycopg2://ibvap:ibvap@db:5432/ibvap
+      IBVAP_TICK_SECONDS: "2.0"
+      IBVAP_EMAIL_ALERTS: "false"
+      IBVAP_SMS_ALERTS: "false"
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8000:8000"
+
+  dashboard:
+    image: nginx:alpine
+    volumes:
+      - ./dashboard:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  ibvap_pgdata:

@@ -1,0 +1,13 @@
+# Install these on the edge/GPU host when switching IBVAP_MODE=live.
+# CUDA-enabled torch build should be installed per your NVIDIA Jetson/GPU
+# setup instructions (see https://pytorch.org/get-started/locally/) BEFORE
+# these, so ultralytics picks up the GPU build rather than pulling CPU torch.
+
+-r requirements.txt
+opencv-python-headless==4.10.0.84
+ultralytics==8.2.103          # YOLO detection
+mediapipe==0.10.14            # face detection
+easyocr==1.7.2                # ANPR OCR (alt: paddleocr==2.8.1)
+# paddleocr==2.8.1
+# bytetracker @ git+https://github.com/ifzhang/ByteTrack.git
+redis==5.0.8
